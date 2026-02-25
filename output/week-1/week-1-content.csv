@@ -1,0 +1,24 @@
+week,type,title,filename,filepath,image_html_path,date
+week-1,cookbook,Getting Started with Portkey AI,6-getting-started.ipynb,output/week-1/cookbooks/6-getting-started.ipynb,,2026-02-25
+week-1,cookbook,Never Let Your AI App Go Down: Automatic Fallbacks with Portkey,1-fallbacks.ipynb,output/week-1/cookbooks/1-fallbacks.ipynb,,2026-02-25
+week-1,cookbook,Why We Were Named a 2025 Gartner Cool Vendor in LLM Observability,2-observability.ipynb,output/week-1/cookbooks/2-observability.ipynb,,2026-02-25
+week-1,cookbook,Enterprise-Grade Protection: Portkey x Javelin AI Security,3-enterprise-guardrails.ipynb,output/week-1/cookbooks/3-enterprise-guardrails.ipynb,,2026-02-25
+week-1,cookbook,Run OpenAI AgentKit Through Portkey's AI Gateway,4-openai-agentkit.ipynb,output/week-1/cookbooks/4-openai-agentkit.ipynb,,2026-02-25
+week-1,tweet,Claude Sonnet 4.6 is Here — How to Use it with Portkey AI Gateway,0-claude-sonnet-4-6-tweet.md,output/week-1/tweets/0-claude-sonnet-4-6-tweet.md,,2026-02-25
+week-1,tweet,Portkey AI Gateway: Your First API Call in 2 Minutes,6-getting-started-tweet.md,output/week-1/tweets/6-getting-started-tweet.md,,2026-02-25
+week-1,tweet,Never Let Your AI App Go Down: Automatic Fallbacks,1-fallbacks-tweet.md,output/week-1/tweets/1-fallbacks-tweet.md,,2026-02-25
+week-1,tweet,Load Balancing LLM Requests Across API Keys,2-load-balancing-tweet.md,output/week-1/tweets/2-load-balancing-tweet.md,,2026-02-25
+week-1,tweet,2025 Gartner Cool Vendor in LLM Observability,2-observability-tweet.md,output/week-1/tweets/2-observability-tweet.md,,2026-02-25
+week-1,tweet,Enterprise-Grade AI Protection: Portkey x Javelin,3-enterprise-guardrails-tweet.md,output/week-1/tweets/3-enterprise-guardrails-tweet.md,,2026-02-25
+week-1,tweet,Monitor Your CrewAI Agents with Portkey,4-crewai-integration-tweet.md,output/week-1/tweets/4-crewai-integration-tweet.md,,2026-02-25
+week-1,tweet,Run OpenAI AgentKit Through Portkey,4-openai-agentkit-tweet.md,output/week-1/tweets/4-openai-agentkit-tweet.md,,2026-02-25
+week-1,linkedin,Production AI Reliability: Retries Timeouts and Circuit Breakers,1-retries-timeouts-linkedin.md,output/week-1/linkedin/1-retries-timeouts-linkedin.md,,2026-02-25
+week-1,linkedin,How We Saved Customers Millions After Our $15M Series A,2-cost-optimization-linkedin.md,output/week-1/linkedin/2-cost-optimization-linkedin.md,,2026-02-25
+week-1,linkedin,Monitor Your CrewAI Agents with Portkey,4-crewai-integration-linkedin.md,output/week-1/linkedin/4-crewai-integration-linkedin.md,,2026-02-25
+week-1,linkedin,Save 30-40% on LLM Costs with Semantic Caching,5-semantic-caching-linkedin.md,output/week-1/linkedin/5-semantic-caching-linkedin.md,,2026-02-25
+week-1,linkedin,Getting Started with Portkey AI Gateway,6-getting-started-linkedin.md,output/week-1/linkedin/6-getting-started-linkedin.md,,2026-02-25
+week-1,blog_technical,Never Let Your AI App Go Down: Automatic Fallbacks with Portkey,1-fallbacks-blog.md,output/week-1/blogs/technical/1-fallbacks-blog.md,,2026-02-25
+week-1,blog_technical,How We Saved Customers Millions: Cost Optimization After $15M Series A,2-cost-optimization-blog.md,output/week-1/blogs/technical/2-cost-optimization-blog.md,,2026-02-25
+week-1,blog_coding,Save 30-40% on LLM Costs with Semantic Caching: A Step-by-Step Guide,5-semantic-caching-tutorial.md,output/week-1/blogs/coding/5-semantic-caching-tutorial.md,,2026-02-25
+week-1,snippet,Portkey AI — Essential Code Snippets (Python JS cURL),6-getting-started-snippets.md,output/week-1/snippets/6-getting-started-snippets.md,output/week-1/snippets/6-getting-started-snippets.html,2026-02-25
+week-1,guide,Portkey AI Integration Guide: Python,python-integration-guide.md,output/week-1/guides/python-integration-guide.md,,2026-02-25

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{FILENAME}} — Portkey AI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #c084fc 0%, #a855f7 35%, #9333ea 65%, #7c3aed 100%);
+      font-family: 'Fira Code', monospace;
+      color: #f8f8f2;
+    }
+
+    .editor-window {
+      width: 720px;
+      background: #1a1a2e;
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    /* ── Title bar ─────────────────────────────────── */
+    .title-bar {
+      background: #22223b;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .dots {
+      position: absolute;
+      left: 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+
+    .dot.red {
+      background: #ff5f57;
+    }
+
+    .dot.yellow {
+      background: #febc2e;
+    }
+
+    .dot.green {
+      background: #28c840;
+    }
+
+    .title {
+      color: #9993b5;
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    /* ── Code area ──────────────────────────────────── */
+    .code-area {
+      padding: 24px 28px 28px;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .code-display {}
+
+    .code-line {
+      white-space: pre;
+    }
+
+    /* ── Dracula syntax colours (high contrast on #1a1a2e) ── */
+    .kw {
+      color: #ff79c6;
+    }
+
+    /* keywords */
+    .bi {
+      color: #8be9fd;
+    }
+
+    /* builtins */
+    .str {
+      color: #f1fa8c;
+    }
+
+    /* strings */
+    .num {
+      color: #bd93f9;
+    }
+
+    /* numbers */
+    .cmt {
+      color: #6272a4;
+      font-style: italic;
+    }
+
+    /* comments */
+    .fn {
+      color: #50fa7b;
+    }
+
+    /* function/method */
+    .op {
+      color: #ff79c6;
+    }
+
+    /* operators */
+    .plain {
+      color: #f8f8f2;
+    }
+
+    /* ── Toggle button ──────────────────────────────── */
+    .toggle-row {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 28px 16px;
+    }
+
+    .toggle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #9993b5;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-family: -apple-system, sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #c9c3e8;
+    }
+
+    /* ── Edit mode textarea ─────────────────────────── */
+    .editor-textarea {
+      display: none;
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8f8f2;
+      font-family: 'Fira Code', monospace;
+      font-size: 14.5px;
+      line-height: 1.75;
+      resize: none;
+      caret-color: #ae81ff;
+      min-height: 200px;
+    }
+
+    .editor-textarea::selection {
+      background: rgba(174, 129, 255, 0.3);
+    }
+
+    /* ── Portkey watermark ──────────────────────────── */
+    .watermark {
+      padding: 8px 28px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .watermark-logo {
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+      color: white;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .watermark-text {
+      color: #6b6490;
+      font-family: -apple-system, sans-serif;
+      font-size: 11px;
+    }
+
+    .watermark-text span {
+      color: #9993b5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="editor-window">
+
+    <!-- Title bar -->
+    <div class="title-bar">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <span class="title" id="filename">{{FILENAME}}</span>
+    </div>
+
+    <!-- Code display -->
+    <div class="code-area" id="codeArea">
+      <div class="code-display" id="codeDisplay">
+        <!-- Highlighted code injected here by renderHighlight() -->
+      </div>
+      <textarea class="editor-textarea" id="editorTextarea" spellcheck="false">{{CODE_CONTENT}}</textarea>
+    </div>
+
+    <!-- Toggle button -->
+    <div class="toggle-row">
+      <button class="toggle-btn" id="toggleBtn" onclick="toggleMode()">Edit</button>
+    </div>
+
+    <!-- Portkey watermark -->
+    <div class="watermark">
+      <div class="watermark-logo">P</div>
+      <div class="watermark-text">portkey.ai &nbsp;·&nbsp; <span>AI Gateway</span></div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ─────────────────────────────────────────────────
+       Syntax highlighter (Python-aware)
+    ───────────────────────────────────────────────── */
+    const KEYWORDS = /\b(import|from|as|def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|try|except|with|raise|lambda|pass|break|continue|yield|async|await|global|nonlocal|del)\b/g;
+    const BUILTINS = /\b(str|int|float|bool|list|dict|tuple|set|len|print|range|type|os|getenv|open|super|self|cls|any|all|min|max|sum|zip|map|filter|enumerate|input|format|vars|dir)\b/g;
+
+    function renderHighlight(code) {
+      const lines = code.split('\n');
+      document.getElementById('codeDisplay').innerHTML = lines.map(line => {
+        // Skip empty lines
+        if (!line.trim()) return '<div class="code-line">&nbsp;</div>';
+
+        let esc = line
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+        // Comments (must go first)
+        esc = esc.replace(/(#.*)$/, '<span class="cmt">$1</span>');
+
+        // Only process non-comment parts
+        const commentIdx = esc.indexOf('<span class="cmt">');
+        const codePart = commentIdx >= 0 ? esc.slice(0, commentIdx) : esc;
+        const commentPart = commentIdx >= 0 ? esc.slice(commentIdx) : '';
+
+        let h = codePart;
+        // Strings
+        h = h.replace(/(f?"""[\s\S]*?"""|f?'''[\s\S]*?'''|f?"[^"]*"|f?'[^']*')/g, '<span class="str">$1</span>');
+        // Numbers
+        h = h.replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>');
+        // Keywords
+        h = h.replace(KEYWORDS, '<span class="kw">$1</span>');
+        // Built-ins
+        h = h.replace(BUILTINS, '<span class="bi">$1</span>');
+        // Function / method definitions
+        h = h.replace(/\bdef\s+([a-zA-Z_]\w*)/g, (m, name) => m.replace(name, `<span class="fn">${name}</span>`));
+        // Method calls (.foo(...))
+        h = h.replace(/(\.[a-z_][a-zA-Z0-9_]*)\s*\(/g, '<span class="fn">$1</span>(');
+
+        return `<div class="code-line">${h + commentPart}</div>`;
+      }).join('');
+    }
+
+    /* ─────────────────────────────────────────────────
+       Edit / Done toggle
+    ───────────────────────────────────────────────── */
+    let editMode = false;
+    const display = document.getElementById('codeDisplay');
+    const textarea = document.getElementById('editorTextarea');
+    const btn = document.getElementById('toggleBtn');
+    const filenameEl = document.getElementById('filename');
+    const originalFilename = filenameEl.textContent;
+
+    function toggleMode() {
+      editMode = !editMode;
+      if (editMode) {
+        display.style.display = 'none';
+        textarea.style.display = 'block';
+        textarea.focus();
+        btn.textContent = 'Done';
+        filenameEl.textContent = originalFilename + ' — Editing';
+      } else {
+        textarea.style.display = 'none';
+        display.style.display = 'block';
+        btn.textContent = 'Edit';
+        filenameEl.textContent = originalFilename;
+        renderHighlight(textarea.value);
+      }
+    }
+
+    // Tab key support in textarea
+    textarea.addEventListener('keydown', e => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const s = textarea.selectionStart;
+        textarea.value = textarea.value.slice(0, s) + '  ' + textarea.value.slice(textarea.selectionEnd);
+        textarea.selectionStart = textarea.selectionEnd = s + 2;
+      }
+    });
+
+    // Initial render
+    renderHighlight(textarea.value);
+  </script>
+</body>
+
+</html>
